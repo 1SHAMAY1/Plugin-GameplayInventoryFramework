@@ -6,11 +6,24 @@
 [![Tests](https://img.shields.io/badge/Tests-13%20Automated-brightgreen.svg)](docs/USER_GUIDE.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
 
+![GameplayInventoryFramework Banner](Resources/social-preview.png)
+
 ## Highlights
 - **Polymorphic Item Fragments**: Compose items from modular `UInventoryItemFragment` PrimaryDataAssets (mesh, audio, VFX, stats, stacking, UI info, montage, attachment).
 - **Dynamic Parameter Isolation**: Per-instance mutable state via `FItemDynamicParam` bags without mutating shared definitions.
 - **Zero-Multicast Replication**: Dirty-delta `FFastArraySerializer` replication and atomic multi-inventory transfers.
 - **Pre-Compiled Win64**: Drop-in `.dll` + `.modules` included with 13 headless automation tests.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    Def["UInventoryItemDefinition (PrimaryDataAsset)"] --> Frag["Polymorphic UInventoryItemFragment Stack"]
+    Frag --> Inst["UInventoryItemInstance + FItemDynamicParam"]
+    Inst --> Inv["UInventoryComponent / ManagerComponent"]
+    Inv --> Rep["FFastArraySerializer Replication (Zero Multicast RPCs)"]
+    Inv -.-> Loot["UWorldItemSubsystem / MassEntity Ground Loot"]
+```
 
 ## Quick Install
 1. Clone or extract into `Plugins/GameplayInventoryFramework/`.
@@ -20,6 +33,7 @@
 | Guide | Description |
 | :--- | :--- |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Full setup, fragments, multi-inventory transfers, and testing |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | Full C++ & Blueprint API reference (signatures, access & purpose) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Fragment model, dynamic param isolation, and MassEntity loot |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, code style, and PR checklist |
