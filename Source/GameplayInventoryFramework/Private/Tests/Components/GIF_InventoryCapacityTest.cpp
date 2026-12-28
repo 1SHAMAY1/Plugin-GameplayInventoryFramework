@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "Components/InventoryComponent.h"
@@ -20,7 +22,6 @@ bool FGIFInventoryCapacityTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// 1. Tag-Based Dynamic Capacity Limits Configuration
 	Inv->SetCapacityLimit(MGITags::Inventory_Capacity_Slots, 2.0f);
 	Inv->SetCapacityLimit(MGITags::Inventory_Capacity_Weight, 50.0f);
 
@@ -29,13 +30,11 @@ bool FGIFInventoryCapacityTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("GetMaxWeight convenience method returns 50.0"), Inv->GetMaxWeight(), 50.0f);
 	TestTrue(TEXT("HasCapacityLimit for Slots is true"), Inv->HasCapacityLimit(MGITags::Inventory_Capacity_Slots));
 
-	// 2. Custom Game-Specific Capacity Limit (e.g. Volume)
 	const FGameplayTag VolumeLimitTag = MGITags::Inventory_Capacity_Volume;
 	Inv->SetCapacityLimit(VolumeLimitTag, 10.0f);
 	TestTrue(TEXT("Has custom Volume capacity limit"), Inv->HasCapacityLimit(VolumeLimitTag));
 	TestEqual(TEXT("Volume limit is 10.0"), Inv->GetCapacityLimit(VolumeLimitTag), 10.0f);
 
-	// 3. Tag Query Filter: Only accept Potions
 	Inv->SetAllowedTagQuery(FGameplayTagQuery::MakeQuery_MatchTag(MGITags::Item_Type_Consumable_Potion));
 
 	// Test A: Reject weapon on tag mismatch

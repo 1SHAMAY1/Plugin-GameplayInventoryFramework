@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Components/InventoryManagerComponent.h"
 #include "Components/InventoryComponent.h"
 #include "Instances/InventoryItemInstance.h"
@@ -235,7 +237,6 @@ bool UInventoryManagerComponent::AutoRouteItem(UInventoryItemInstance* Instance,
 		return false;
 	}
 
-	// 1. First priority: Check specialized containers with explicit tag filters
 	for (const TWeakObjectPtr<UInventoryComponent>& WeakComp : RegisteredInventories)
 	{
 		if (UInventoryComponent* Comp = WeakComp.Get())
@@ -247,7 +248,6 @@ bool UInventoryManagerComponent::AutoRouteItem(UInventoryItemInstance* Instance,
 		}
 	}
 
-	// 2. Second priority: Main container
 	if (UInventoryComponent* MainInv = FindInventoryByTag(MGITags::Inventory_Type_Main))
 	{
 		if (MainInv->CanAcceptItem(Def, Count))
@@ -256,7 +256,6 @@ bool UInventoryManagerComponent::AutoRouteItem(UInventoryItemInstance* Instance,
 		}
 	}
 
-	// 3. Fallback: Any registered inventory with capacity
 	for (const TWeakObjectPtr<UInventoryComponent>& WeakComp : RegisteredInventories)
 	{
 		if (UInventoryComponent* Comp = WeakComp.Get())

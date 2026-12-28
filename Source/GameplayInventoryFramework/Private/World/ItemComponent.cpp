@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "World/ItemComponent.h"
 #include "Subsystems/WorldItemSubsystem.h"
 #include "Components/InventoryComponent.h"
@@ -110,11 +112,9 @@ bool UItemComponent::ExecutePickup(UInventoryComponent* TargetInventory)
 		return false;
 	}
 
-	// 1. Pre-Added Lifecycle Callbacks
 	OnPreItemAdded.Broadcast(TargetInventory);
 	OnPreItemAddedNative.Broadcast(TargetInventory);
 
-	// 2. Add to Target Inventory
 	bool bAdded = false;
 	if (Payload.ItemInstance)
 	{
@@ -130,7 +130,6 @@ bool UItemComponent::ExecutePickup(UInventoryComponent* TargetInventory)
 		return false;
 	}
 
-	// 3. Item Added Lifecycle Callbacks
 	UInventoryItemInstance* ReportedInstance = Payload.ItemInstance;
 	if (!ReportedInstance && TargetInventory && Def)
 	{
@@ -147,7 +146,6 @@ bool UItemComponent::ExecutePickup(UInventoryComponent* TargetInventory)
 	OnItemAdded.Broadcast(TargetInventory, ReportedInstance);
 	OnItemAddedNative.Broadcast(TargetInventory, ReportedInstance);
 
-	// 4. Mark Looted and Hide/Disable Actor
 	bIsLooted = true;
 	if (AActor* OwnerActor = GetOwner())
 	{
@@ -155,7 +153,6 @@ bool UItemComponent::ExecutePickup(UInventoryComponent* TargetInventory)
 		OwnerActor->SetActorEnableCollision(false);
 	}
 
-	// 5. Post-Added Lifecycle Callbacks
 	OnPostItemAdded.Broadcast(TargetInventory, ReportedInstance);
 	OnPostItemAddedNative.Broadcast(TargetInventory, ReportedInstance);
 

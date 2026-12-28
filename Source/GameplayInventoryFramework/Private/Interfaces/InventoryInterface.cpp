@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "Interfaces/InventoryInterface.h"
 #include "Components/InventoryComponent.h"
@@ -12,19 +12,16 @@ UInventoryComponent* IInventoryInterface::ResolveInventory(const AActor* Actor, 
 		return nullptr;
 	}
 
-	// 1. Direct C++ Native Interface Check (Fastest, zero overhead)
 	if (const IInventoryInterface* NativeInt = Cast<IInventoryInterface>(Actor))
 	{
 		return NativeInt->GetInventoryComponent_Implementation(ContainerTag);
 	}
 
-	// 2. Blueprint Interface Check
 	if (Actor->GetClass()->ImplementsInterface(UInventoryInterface::StaticClass()))
 	{
 		return IInventoryInterface::Execute_GetInventoryComponent(Actor, ContainerTag);
 	}
 
-	// 3. Fallback direct component search
 	return Actor->FindComponentByClass<UInventoryComponent>();
 }
 
@@ -35,18 +32,15 @@ UInventoryManagerComponent* IInventoryInterface::ResolveInventoryManager(const A
 		return nullptr;
 	}
 
-	// 1. Direct C++ Native Interface Check
 	if (const IInventoryInterface* NativeInt = Cast<IInventoryInterface>(Actor))
 	{
 		return NativeInt->GetInventoryManagerComponent_Implementation();
 	}
 
-	// 2. Blueprint Interface Check
 	if (Actor->GetClass()->ImplementsInterface(UInventoryInterface::StaticClass()))
 	{
 		return IInventoryInterface::Execute_GetInventoryManagerComponent(Actor);
 	}
 
-	// 3. Fallback direct component search
 	return Actor->FindComponentByClass<UInventoryManagerComponent>();
 }

@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -31,7 +31,6 @@ bool FGIFFunctionLibraryTest::RunTest(const FString& Parameters)
 	}
 
 	// ----------------------------------------------------
-	// 1. Test Static Fragment Queries (GetFragmentByTag, HasFragmentTag)
 	// ----------------------------------------------------
 	UInventoryItemDefinition* TestDef = NewObject<UInventoryItemDefinition>(GetTransientPackage());
 	TestDef->ItemIdentifierTag = MGITags::Item_Type_Weapon_Sword.GetTag();
@@ -51,7 +50,6 @@ bool FGIFFunctionLibraryTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Retrieved fragment matches UIFrag"), RetrievedFrag == UIFrag);
 
 	// ----------------------------------------------------
-	// 2. Test Montage Query Helper (GetMontageByTag)
 	// ----------------------------------------------------
 	UFragment_Montage* MontageFrag = NewObject<UFragment_Montage>(TestDef);
 	MontageFrag->FragmentTag = MGITags::Item_Fragment_Montage.GetTag();
@@ -74,7 +72,6 @@ bool FGIFFunctionLibraryTest::RunTest(const FString& Parameters)
 	TestFalse(TEXT("GetMontageByTag returns false for unconfigured reload"), bMissingMontage);
 
 	// ----------------------------------------------------
-	// 3. Test Dynamic Stat Accessors (Float, Int, Bool)
 	// ----------------------------------------------------
 	UInventoryItemInstance* TestInstance = NewObject<UInventoryItemInstance>(GetTransientPackage());
 	TestInstance->InitFromObject(TestDef);
@@ -99,7 +96,6 @@ bool FGIFFunctionLibraryTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Fallback default float returned for missing stat"), FallbackWeight, 12.3f);
 
 	// ----------------------------------------------------
-	// 4. Test Visual Attachment & Detachment
 	// ----------------------------------------------------
 	UFragment_Attachment* AttachFrag = NewObject<UFragment_Attachment>(TestDef);
 	AttachFrag->FragmentTag = MGITags::Item_Fragment_Attachment.GetTag();
@@ -123,7 +119,6 @@ bool FGIFFunctionLibraryTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Children array empty after detachment"), CharRoot->GetAttachChildren().Num(), 0);
 
 	// ----------------------------------------------------
-	// 5. Subsystem Query Accessors
 	// ----------------------------------------------------
 	UWorldItemSubsystem* WorldSub = UInventoryFunctionLibrary::GetWorldItemSubsystem(World);
 	TestNotNull(TEXT("GetWorldItemSubsystem returns valid subsystem"), WorldSub);

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Definitions/InventoryItemDefinition.h"
 #include "Fragments/Fragment_Stacking.h"
 

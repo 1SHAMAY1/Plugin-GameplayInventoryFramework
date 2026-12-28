@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Fragments/Fragment_Attachment.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"

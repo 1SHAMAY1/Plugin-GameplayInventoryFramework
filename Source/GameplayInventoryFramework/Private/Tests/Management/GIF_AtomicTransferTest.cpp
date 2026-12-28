@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "Engine/World.h"
@@ -17,7 +19,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGIFAtomicTransferTest, "GameplayInventory.Mana
 
 bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 {
-	// 1. Setup Actor and Components
 	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
 	TestNotNull(TEXT("World must be valid"), World);
 	if (!World)
@@ -47,14 +48,12 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	Manager->RegisterInventory(MainInv);
 	Manager->RegisterInventory(BankInv);
 
-	// 2. Verification: Tag Lookup
 	UInventoryComponent* FoundMain = Manager->FindInventoryByTag(MGITags::Inventory_Type_Main);
 	TestEqual(TEXT("FindInventoryByTag retrieves MainInv"), FoundMain, MainInv);
 
 	UInventoryComponent* FoundBank = Manager->FindInventoryByTag(MGITags::Inventory_Type_Bank);
 	TestEqual(TEXT("FindInventoryByTag retrieves BankInv"), FoundBank, BankInv);
 
-	// 3. Create Item Definitions
 	UInventoryItemDefinition* StackableDef = NewObject<UInventoryItemDefinition>(GetTransientPackage());
 	StackableDef->ItemIdentifierTag = MGITags::Item_Type_Resource;
 	UFragment_Stacking* StackingFrag = NewObject<UFragment_Stacking>(StackableDef);
@@ -64,7 +63,6 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	UInventoryItemDefinition* RareDef = NewObject<UInventoryItemDefinition>(GetTransientPackage());
 	RareDef->ItemIdentifierTag = MGITags::Item_Type_Weapon;
 
-	// 4. Add Items to MainInv
 	bool bAdded1 = MainInv->TryAddItem(StackableDef, 20);
 	TestTrue(TEXT("Added 20 stackable items to Main"), bAdded1);
 
@@ -76,7 +74,6 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	TestNotNull(TEXT("StackableInstance must exist in Main"), StackableInstance);
 	TestNotNull(TEXT("RareInstance must exist in Main"), RareInstance);
 
-	// 5. Verification: Atomic TransferItem
 	bool bDelegateFired = false;
 	Manager->OnItemTransferredNative.AddLambda([&](UInventoryComponent* Src, UInventoryComponent* Tgt, UInventoryItemInstance* Item, int32 Count)
 	{
@@ -89,7 +86,6 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("MainInv lost RareInstance"), MainInv->GetEntryCount(), 1);
 	TestEqual(TEXT("BankInv gained RareInstance"), BankInv->GetEntryCount(), 1);
 
-	// 6. Verification: Transaction Rollback on Capacity Violation
 	// Restrict Bank to 1 slot (it currently has 1, so it is 100% full)
 	BankInv->SetMaxSlots(1);
 
@@ -99,14 +95,12 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("MainInv count unchanged after failed transfer"), MainInv->GetEntryCount(), 1);
 	TestEqual(TEXT("BankInv count unchanged after failed transfer"), BankInv->GetEntryCount(), 1);
 
-	// 7. Expand Bank capacity and test SplitStack
 	BankInv->SetMaxSlots(5);
 	bool bSplitSuccess = Manager->SplitStack(MainInv, 0, 5, BankInv);
 	TestTrue(TEXT("SplitStack succeeded"), bSplitSuccess);
 	TestEqual(TEXT("MainInv remaining count after split"), MainInv->GetAllEntries()[0].StackCount, 15);
 	TestEqual(TEXT("BankInv entry count after split"), BankInv->GetEntryCount(), 2);
 
-	// 8. Verification: SwapSlots
 	// Bank slot 0 is RareInstance (count 1), Bank slot 1 is Stackable (count 5)
 	bool bIntraSwap = Manager->SwapSlots(BankInv, 0, BankInv, 1);
 	TestTrue(TEXT("Intra-inventory SwapSlots succeeded"), bIntraSwap);
@@ -115,7 +109,6 @@ bool FGIFAtomicTransferTest::RunTest(const FString& Parameters)
 	bool bCrossSwap = Manager->SwapSlots(MainInv, 0, BankInv, 0);
 	TestTrue(TEXT("Cross-inventory SwapSlots succeeded"), bCrossSwap);
 
-	// 9. Verification: AutoRouteItem
 	UInventoryComponent* EquipInv = NewObject<UInventoryComponent>(TestActor);
 	EquipInv->SetContainerTypeTag(MGITags::Inventory_Type_Equipment);
 	EquipInv->SetAllowedTagQuery(FGameplayTagQuery::MakeQuery_MatchTag(MGITags::Item_Type_Weapon));

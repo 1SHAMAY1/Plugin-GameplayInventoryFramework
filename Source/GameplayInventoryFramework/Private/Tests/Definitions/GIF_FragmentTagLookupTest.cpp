@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "Definitions/InventoryItemDefinition.h"
@@ -26,7 +28,6 @@ bool FGIFFragmentTagLookupTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// 1. Add UI Fragment
 	UFragment_UIInfo* UIFrag = NewObject<UFragment_UIInfo>(ItemDef);
 	UIFrag->FragmentTag = MGITags::Item_Fragment_UI;
 	UIFrag->DisplayName = FText::FromString(TEXT("Iron Longsword"));
@@ -38,7 +39,6 @@ bool FGIFFragmentTagLookupTest::RunTest(const FString& Parameters)
 	UIFragSecondary->DisplayName = FText::FromString(TEXT("Blade of the Ancient King"));
 	ItemDef->AddFragment(UIFragSecondary);
 
-	// 2. Add Multi-Montage Fragment
 	UFragment_Montage* MontageFrag = NewObject<UFragment_Montage>(ItemDef);
 	MontageFrag->FragmentTag = MGITags::Item_Fragment_Montage;
 
@@ -48,19 +48,16 @@ bool FGIFFragmentTagLookupTest::RunTest(const FString& Parameters)
 	MontageFrag->Montages.Add(AttackEntry);
 	ItemDef->AddFragment(MontageFrag);
 
-	// 3. Add Dedicated Stacking Fragment
 	UFragment_Stacking* StackingFrag = NewObject<UFragment_Stacking>(ItemDef);
 	StackingFrag->MaxStackCount = 50;
 	StackingFrag->bCanSplit = true;
 	StackingFrag->bCanCombine = true;
 	ItemDef->AddFragment(StackingFrag);
 
-	// 4. Add Dedicated Mesh Fragment with bIsSkeletal toggle
 	UFragment_Mesh* MeshFrag = NewObject<UFragment_Mesh>(ItemDef);
 	MeshFrag->bIsSkeletal = false;
 	ItemDef->AddFragment(MeshFrag);
 
-	// 5. Add Dedicated VFX Fragment with bIsNiagara toggle
 	UFragment_VFX* VFXFrag = NewObject<UFragment_VFX>(ItemDef);
 	FItemVFXEntry VFXEntry;
 	VFXEntry.VFXTag = MGITags::VFX_Item_MuzzleFlash;
@@ -69,7 +66,6 @@ bool FGIFFragmentTagLookupTest::RunTest(const FString& Parameters)
 	VFXFrag->VFXEntries.Add(VFXEntry);
 	ItemDef->AddFragment(VFXFrag);
 
-	// 6. Add Dedicated Audio Fragment
 	UFragment_Audio* AudioFrag = NewObject<UFragment_Audio>(ItemDef);
 	FItemAudioEntry AudioEntry;
 	AudioEntry.AudioTag = MGITags::Audio_Item_Fire;

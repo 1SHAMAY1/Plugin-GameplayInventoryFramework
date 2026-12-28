@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "Interfaces/InventoryInterface.h"
@@ -30,13 +32,11 @@ bool FGIFInterfaceDecouplingTest::RunTest(const FString& Parameters)
 
 	TestNotNull(TEXT("Mock inventory created"), MockActor->MockInventory.Get());
 
-	// 1. Verify UHT interface reflection without concrete class casting
 	TestTrue(TEXT("Actor implements UInventoryInterface via reflection"), 
 		MockActor->GetClass()->ImplementsInterface(UInventoryInterface::StaticClass()));
 	TestTrue(TEXT("Actor implements UItemInteractionInterface via reflection"), 
 		MockActor->GetClass()->ImplementsInterface(UItemInteractionInterface::StaticClass()));
 
-	// 2. Direct C++ interface casting without knowing actor concrete class
 	AActor* GenericActor = MockActor;
 	IInventoryInterface* InvInterface = Cast<IInventoryInterface>(GenericActor);
 	TestNotNull(TEXT("Generic actor cast to IInventoryInterface"), InvInterface);
@@ -44,12 +44,10 @@ bool FGIFInterfaceDecouplingTest::RunTest(const FString& Parameters)
 	IItemInteractionInterface* InteractInterface = Cast<IItemInteractionInterface>(GenericActor);
 	TestNotNull(TEXT("Generic actor cast to IItemInteractionInterface"), InteractInterface);
 
-	// 3. Resolve inventory via static decoupled resolver
 	UInventoryComponent* ResolvedInv = IInventoryInterface::ResolveInventory(GenericActor);
 	TestNotNull(TEXT("Resolved inventory component via interface"), ResolvedInv);
 	TestEqual(TEXT("Resolved component matches mock component"), ResolvedInv, MockActor->MockInventory.Get());
 
-	// 4. Test interaction interface methods
 	TestTrue(TEXT("Can interact with actor via interface"), 
 		IItemInteractionInterface::CanInteractWithActor(GenericActor, nullptr));
 

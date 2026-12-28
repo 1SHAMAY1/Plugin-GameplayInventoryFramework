@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Components/InventoryComponent.h"
 #include "Fragments/Fragment_ItemStats.h"
 #include "Types/InventoryNativeTags.h"
@@ -274,7 +276,6 @@ bool UInventoryComponent::CanAcceptItem(const UInventoryItemDefinition* ItemDef,
 		return false;
 	}
 
-	// 1. Tag Query Filter
 	if (!AllowedItemFilter.IsEmpty())
 	{
 		FGameplayTagContainer ItemTags;
@@ -295,7 +296,6 @@ bool UInventoryComponent::CanAcceptItem(const UInventoryItemDefinition* ItemDef,
 		}
 	}
 
-	// 2. Weight Capacity Check
 	const float MaxWeightLimit = GetMaxWeight();
 	if (MaxWeightLimit > 0.0f)
 	{
@@ -309,7 +309,6 @@ bool UInventoryComponent::CanAcceptItem(const UInventoryItemDefinition* ItemDef,
 		}
 	}
 
-	// 3. Slot Capacity Check (accounting for stackability via UFragment_Stacking)
 	const int32 MaxStack = ItemDef->GetMaxStackCount();
 	int32 RemainingCount = Count;
 

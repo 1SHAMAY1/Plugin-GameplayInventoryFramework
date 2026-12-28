@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "Engine/GameInstance.h"
@@ -19,7 +21,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGIFSubsystemsTest, "GameplayInventory.Subsyste
 bool FGIFSubsystemsTest::RunTest(const FString& Parameters)
 {
 	// ==========================================
-	// 1. Test UItemRegistrySubsystem (GameInstance Subsystem)
 	// ==========================================
 	UGameInstance* GameInstance = NewObject<UGameInstance>(GetTransientPackage());
 	TestNotNull(TEXT("GameInstance must be valid"), GameInstance);
@@ -69,7 +70,6 @@ bool FGIFSubsystemsTest::RunTest(const FString& Parameters)
 	}
 
 	// ==========================================
-	// 2. Test UWorldItemSubsystem (World Subsystem)
 	// ==========================================
 	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
 	TestNotNull(TEXT("World must be valid"), World);

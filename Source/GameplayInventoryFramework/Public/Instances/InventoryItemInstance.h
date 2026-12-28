@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -62,7 +64,9 @@ public:
 
 	// --- Dynamic Parameter Bag (Int, Float, Bool, String, Tag, TagContainer) ---
 
-	// Typed Setters (Server Authoritative)
+	/**
+	 * Typed Setters (Server Authoritative)
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Item|Parameters", meta = (Categories = "Item.Param,Item.Stat"))
 	void SetParamInt(UPARAM(meta = (Categories = "Item.Param,Item.Stat")) FGameplayTag Tag, int32 Value);
 
@@ -84,7 +88,9 @@ public:
 	// Generic Parameter Setter (C++ helper)
 	void SetParameter(const FItemDynamicParam& Parameter);
 
-	// Typed Getters (Read Anywhere)
+	/**
+	 * Typed Getters (Read Anywhere)
+	 */
 	UFUNCTION(BlueprintPure, Category = "Item|Parameters", meta = (Categories = "Item.Param,Item.Stat"))
 	int32 GetParamInt(UPARAM(meta = (Categories = "Item.Param,Item.Stat")) FGameplayTag Tag, int32 DefaultValue = 0) const;
 
@@ -103,7 +109,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Item|Parameters", meta = (Categories = "Item.Param,Item.Stat"))
 	FGameplayTagContainer GetParamTagContainer(UPARAM(meta = (Categories = "Item.Param,Item.Stat")) FGameplayTag Tag) const;
 
-	// Generic Parameter Query
+	/**
+	 * Generic Parameter Query
+	 */
 	UFUNCTION(BlueprintPure, Category = "Item|Parameters", meta = (Categories = "Item.Param,Item.Stat"))
 	bool HasParameter(UPARAM(meta = (Categories = "Item.Param,Item.Stat")) FGameplayTag Tag) const;
 
@@ -113,7 +121,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Item|Parameters", meta = (Categories = "Item.Param,Item.Stat"))
 	bool RemoveParameter(UPARAM(meta = (Categories = "Item.Param,Item.Stat")) FGameplayTag Tag);
 
-	// Backward Compatibility Forwarders for Dynamic Stats
+	/**
+	 * Backward Compatibility Forwarders for Dynamic Stats
+	 */
 	UFUNCTION(BlueprintPure, Category = "Item|Stats", meta = (Categories = "Item.Stat"))
 	float GetDynamicFloat(UPARAM(meta = (Categories = "Item.Stat")) FGameplayTag StatTag, float DefaultValue = 0.0f) const
 	{
@@ -129,7 +139,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Item|Events")
 	FOnItemDynamicStatChanged OnDynamicStatChanged;
 
-	// Main Parameter Event Dispatcher
+	/**
+	 * Main Parameter Event Dispatcher
+	 */
 	UPROPERTY(BlueprintAssignable, Category = "Item|Events")
 	FOnItemParameterChanged OnParameterChanged;
 

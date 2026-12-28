@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "GameplayInventoryFramework.h"
 
 #if WITH_EDITOR
@@ -48,16 +50,13 @@ void FGameplayInventoryFrameworkModule::StartupModule()
 				new FSlateImageBrush(StyleSetInstance->RootToContentDir(FString::Printf(TEXT("Icons/%s_64"), *ClassName), TEXT(".png")), Icon64));
 		};
 
-		// 1. Components
 		RegisterClassStyle(TEXT("InventoryComponent"));
 		RegisterClassStyle(TEXT("InventoryManagerComponent"));
 		RegisterClassStyle(TEXT("ItemComponent"));
 
-		// 2. Definitions & Instances
 		RegisterClassStyle(TEXT("InventoryItemDefinition"));
 		RegisterClassStyle(TEXT("InventoryItemInstance"));
 
-		// 3. Fragments
 		RegisterClassStyle(TEXT("InventoryItemFragment"));
 		RegisterClassStyle(TEXT("Fragment_UIInfo"));
 		RegisterClassStyle(TEXT("Fragment_ItemStats"));

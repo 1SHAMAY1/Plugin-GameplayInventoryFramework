@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -26,7 +26,6 @@ bool FGIFWorldLootLifecycleTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// 1. Setup Mock Inventory Actor & Inventory Component
 	AActor* CharacterActor = World->SpawnActor<AActor>();
 	USceneComponent* CharRoot = NewObject<USceneComponent>(CharacterActor);
 	CharacterActor->SetRootComponent(CharRoot);
@@ -37,7 +36,6 @@ bool FGIFWorldLootLifecycleTest::RunTest(const FString& Parameters)
 	InvComp->RegisterComponent();
 	InvComp->SetMaxSlots(10);
 
-	// 2. Setup Mock Item Definition
 	UInventoryItemDefinition* ItemDef = NewObject<UInventoryItemDefinition>(GetTransientPackage());
 	ItemDef->ItemIdentifierTag = MGITags::Item_Type_Resource;
 	ItemDef->MaxStackCount = 20;
